@@ -1,0 +1,1841 @@
+@prefix : <http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#> .
+
+<http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#applies
+:applies rdf:type owl:ObjectProperty ;
+         rdfs:domain :AttackType ;
+         rdfs:range :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#canBe
+:canBe rdf:type owl:ObjectProperty ;
+       rdfs:domain :Race ;
+       rdfs:range :EntityType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#canBeWieldedBy
+:canBeWieldedBy rdf:type owl:ObjectProperty ;
+                owl:inverseOf :canWield .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#canInflict
+:canInflict rdf:type owl:ObjectProperty ;
+            rdfs:domain :Character ;
+            rdfs:range :DamageType ;
+            owl:propertyChainAxiom ( :hasClass
+                                     :drawsPowerFrom
+                                     :channels
+                                   ) ,
+                                   ( :wields
+                                     :deals
+                                     :applies
+                                   ) .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#canWield
+:canWield rdf:type owl:ObjectProperty ;
+          rdfs:domain :CharacterClass ;
+          rdfs:range :WeaponType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#channels
+:channels rdf:type owl:ObjectProperty ;
+          rdfs:domain :MagicSource ;
+          rdfs:range :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#classCanDeal
+:classCanDeal rdf:type owl:ObjectProperty ;
+              rdfs:domain :CharacterClass ;
+              rdfs:range :DamageType ;
+              owl:propertyChainAxiom ( :canWield
+                                       :deals
+                                       :applies
+                                     ) ,
+                                     ( :drawsPowerFrom
+                                       :channels
+                                     ) .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#deals
+:deals rdf:type owl:ObjectProperty ;
+       rdfs:domain :WeaponType ;
+       rdfs:range :AttackType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#drawsPowerFrom
+:drawsPowerFrom rdf:type owl:ObjectProperty ;
+                rdfs:domain :CharacterClass ;
+                rdfs:range :MagicSource .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#fasterThan
+:fasterThan rdf:type owl:ObjectProperty ,
+                     owl:TransitiveProperty ;
+            rdfs:domain :Speed ;
+            rdfs:range :Speed .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasAbility
+:hasAbility rdf:type owl:ObjectProperty ;
+            rdfs:domain :Race ;
+            rdfs:range :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasAlignment
+:hasAlignment rdf:type owl:ObjectProperty ;
+              rdfs:domain :Character ;
+              rdfs:range :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasClass
+:hasClass rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain :Character ;
+          rdfs:range :CharacterClass .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasInnateAbility
+:hasInnateAbility rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Character ;
+                  rdfs:range :SpecialAbility ;
+                  owl:propertyChainAxiom ( :hasRace
+                                           :hasAbility
+                                         ) .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasLeadership
+:hasLeadership rdf:type owl:ObjectProperty ;
+               rdfs:domain :Race ;
+               rdfs:range :Leadership .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasOccupation
+:hasOccupation rdf:type owl:ObjectProperty ;
+               rdfs:domain :Character ;
+               rdfs:range :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasRace
+:hasRace rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Character ;
+         rdfs:range :Race .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#hasRank
+:hasRank rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Character ;
+         rdfs:range :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#livesFor
+:livesFor rdf:type owl:ObjectProperty ;
+          rdfs:domain :Race ;
+          rdfs:range :Lifespan .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#livesIn
+:livesIn rdf:type owl:ObjectProperty ;
+         rdfs:domain :Character ;
+         rdfs:range :Area ;
+         owl:propertyChainAxiom ( :hasRace
+                                  :naturalHabitat
+                                ) .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#livesLongerThan
+:livesLongerThan rdf:type owl:ObjectProperty ,
+                          owl:TransitiveProperty ;
+                 rdfs:domain :Lifespan ;
+                 rdfs:range :Lifespan .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#moves
+:moves rdf:type owl:ObjectProperty ;
+       rdfs:domain :Race ;
+       rdfs:range :Speed .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#naturalHabitat
+:naturalHabitat rdf:type owl:ObjectProperty ;
+                rdfs:domain :Race ;
+                rdfs:range :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#typicalAlignment
+:typicalAlignment rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Race ;
+                  rdfs:range :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#wields
+:wields rdf:type owl:ObjectProperty ;
+        rdfs:domain :Character ;
+        rdfs:range :WeaponType .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Area
+:Area rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#AttackType
+:AttackType rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ15_NonHeroRace
+:CQ15_NonHeroRace rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                             [ rdf:type owl:Class ;
+                                                               owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty :canBe ;
+                                                                                  owl:hasValue :Hero
+                                                                                ]
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ16_WizardWeapons
+:CQ16_WizardWeapons rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Restriction ;
+                                          owl:onProperty :canBeWieldedBy ;
+                                          owl:hasValue :Wizard
+                                        ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ20_HeroCaveRace
+:CQ20_HeroCaveRace rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :CaveDwellingRace
+                                                              :HeroCapableRace
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ22_LightDamageClass
+:CQ22_LightDamageClass rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :classCanDeal ;
+                                                                    owl:hasValue :Light
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ22b_DivineLightClass
+:CQ22b_DivineLightClass rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :drawsPowerFrom ;
+                                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty :channels ;
+                                                                                          owl:hasValue :Light
+                                                                                        ]
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CQ23_LongLivedFastRace
+:CQ23_LongLivedFastRace rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :livesFor ;
+                                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty :livesLongerThan ;
+                                                                                          owl:hasValue :Long
+                                                                                        ]
+                                                                   ]
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :moves ;
+                                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty :fasterThan ;
+                                                                                          owl:hasValue :Slow
+                                                                                        ]
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CaveDwellingRace
+:CaveDwellingRace rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :naturalHabitat ;
+                                                               owl:hasValue :Cave
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Character
+:Character rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#CharacterClass
+:CharacterClass rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#DamageType
+:DamageType rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#ElementalDamageClass
+:ElementalDamageClass rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :classCanDeal ;
+                                                                   owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                        owl:oneOf ( :Dark
+                                                                                                    :Electric
+                                                                                                    :Fire
+                                                                                                    :Ice
+                                                                                                    :Light
+                                                                                                    :Water
+                                                                                                    :Wind
+                                                                                                  )
+                                                                                      ]
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#EnemyOnlyRace
+:EnemyOnlyRace rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :canBe ;
+                                                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                owl:oneOf ( :Enemy
+                                                                                          )
+                                                                              ]
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#EntityType
+:EntityType rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#FireDealer
+:FireDealer rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :Character
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :canInflict ;
+                                                         owl:hasValue :Fire
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#FlyingHeroRace
+:FlyingHeroRace rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :HeroCapableRace
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasAbility ;
+                                                             owl:hasValue :Flying
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#HeroCapableRace
+:HeroCapableRace rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :canBe ;
+                                                              owl:hasValue :Hero
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#HybridClass
+:HybridClass rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( :ElementalDamageClass
+                                                        :PhysicalDamageClass
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#InvalidCharacter
+:InvalidCharacter rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Character
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :wields ;
+                                                               owl:someValuesFrom :MartialWeapon
+                                                             ]
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasClass ;
+                                                               owl:hasValue :Wizard
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Leadership
+:Leadership rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Lifespan
+:Lifespan rdf:type owl:Class ;
+          owl:equivalentClass [ rdf:type owl:Class ;
+                                owl:oneOf ( :Average
+                                            :Eternal
+                                            :Long
+                                            :Short
+                                          )
+                              ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MagicClass
+:MagicClass rdf:type owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :drawsPowerFrom ;
+                                                         owl:someValuesFrom :MagicSource
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MagicFocus
+:MagicFocus rdf:type owl:Class ;
+            owl:equivalentClass [ rdf:type owl:Class ;
+                                  owl:oneOf ( :Catalyst
+                                              :Staff
+                                            )
+                                ] ;
+            rdfs:subClassOf :WeaponType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MagicSource
+:MagicSource rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MagicUser
+:MagicUser rdf:type owl:Class ;
+           owl:equivalentClass [ owl:intersectionOf ( :Character
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :hasClass ;
+                                                        owl:someValuesFrom :MagicClass
+                                                      ]
+                                                    ) ;
+                                 rdf:type owl:Class
+                               ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MartialWeapon
+:MartialWeapon rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :WeaponType
+                                                          [ rdf:type owl:Class ;
+                                                            owl:complementOf :MagicFocus
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MoralAlignment
+:MoralAlignment rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MultiSourceClass
+:MultiSourceClass rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :drawsPowerFrom ;
+                                                               owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                               owl:onClass :MagicSource
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:subClassOf :CharacterClass .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#NightCreature
+:NightCreature rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Character
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :hasInnateAbility ;
+                                                            owl:hasValue :NightVision
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#NightVisionRace
+:NightVisionRace rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :hasAbility ;
+                                                              owl:hasValue :NightVision
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Occupation
+:Occupation rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#PhysicalDamageClass
+:PhysicalDamageClass rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :classCanDeal ;
+                                                                  owl:hasValue :Physical
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Race
+:Race rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#SkillRank
+:SkillRank rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#SpecialAbility
+:SpecialAbility rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Speed
+:Speed rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Class ;
+                             owl:oneOf ( :Fast
+                                         :Medium
+                                         :Slow
+                                         :SuperFast
+                                       )
+                           ] .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#WeaponType
+:WeaponType rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Amateur
+:Amateur rdf:type owl:NamedIndividual ,
+                  :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Apprentice
+:Apprentice rdf:type owl:NamedIndividual ,
+                     :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Arcane
+:Arcane rdf:type owl:NamedIndividual ,
+                 :MagicSource ;
+        :channels :Electric ,
+                  :Fire ,
+                  :Ice .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Artificer
+:Artificer rdf:type owl:NamedIndividual ,
+                    :CharacterClass ;
+           :canWield :Axe ,
+                     :BattleAxe ,
+                     :Bow ,
+                     :Catalyst ,
+                     :Claymore ,
+                     :Club ,
+                     :Crossbow ,
+                     :Dagger ,
+                     :Fan ,
+                     :Flail ,
+                     :Gauntlet ,
+                     :Halberd ,
+                     :Hammer ,
+                     :Javelin ,
+                     :Mace ,
+                     :Morningstar ,
+                     :Sai ,
+                     :Scythe ,
+                     :Shield ,
+                     :Sickle ,
+                     :Slingshot ,
+                     :Spear ,
+                     :Staff ,
+                     :Sword ,
+                     :ThrowingKnife ,
+                     :Whip ;
+           :drawsPowerFrom :Arcane .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Average
+:Average rdf:type owl:NamedIndividual ,
+                  :Lifespan ;
+         :livesLongerThan :Short .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Axe
+:Axe rdf:type owl:NamedIndividual ,
+              :WeaponType ;
+     :deals :Lacerate ,
+            :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Baker
+:Baker rdf:type owl:NamedIndividual ,
+                :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Barbarian
+:Barbarian rdf:type owl:NamedIndividual ,
+                    :CharacterClass ;
+           :canWield :Axe ,
+                     :BattleAxe ,
+                     :Bow ,
+                     :Claymore ,
+                     :Club ,
+                     :Crossbow ,
+                     :Dagger ,
+                     :Fan ,
+                     :Flail ,
+                     :Gauntlet ,
+                     :Halberd ,
+                     :Hammer ,
+                     :Javelin ,
+                     :Mace ,
+                     :Morningstar ,
+                     :Sai ,
+                     :Scythe ,
+                     :Shield ,
+                     :Sickle ,
+                     :Slingshot ,
+                     :Spear ,
+                     :Sword ,
+                     :ThrowingKnife ,
+                     :Whip .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Bard
+:Bard rdf:type owl:NamedIndividual ,
+               :CharacterClass ;
+      :canWield :Staff ;
+      :drawsPowerFrom :Nature .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#BattleAxe
+:BattleAxe rdf:type owl:NamedIndividual ,
+                    :WeaponType ;
+           :deals :Lacerate ,
+                  :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Blacksmith
+:Blacksmith rdf:type owl:NamedIndividual ,
+                     :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Blood
+:Blood rdf:type owl:NamedIndividual ,
+                :MagicSource ;
+       :channels :Dark ,
+                 :Fire .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Bludgeon
+:Bludgeon rdf:type owl:NamedIndividual ,
+                   :AttackType ;
+          :applies :Physical .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#BountyHunter
+:BountyHunter rdf:type owl:NamedIndividual ,
+                       :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Bow
+:Bow rdf:type owl:NamedIndividual ,
+              :WeaponType ;
+     :deals :Pierce .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Catalyst
+:Catalyst rdf:type owl:NamedIndividual ,
+                   :MagicFocus ;
+          :deals :Magic .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Cave
+:Cave rdf:type owl:NamedIndividual ,
+               :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#ChaoticEvil
+:ChaoticEvil rdf:type owl:NamedIndividual ,
+                      :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#ChaoticGood
+:ChaoticGood rdf:type owl:NamedIndividual ,
+                      :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#ChaoticNeutral
+:ChaoticNeutral rdf:type owl:NamedIndividual ,
+                         :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Claymore
+:Claymore rdf:type owl:NamedIndividual ,
+                   :WeaponType ;
+          :deals :Pierce ,
+                 :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Cleric
+:Cleric rdf:type owl:NamedIndividual ,
+                 :CharacterClass ;
+        :canWield :Catalyst ,
+                  :Staff ;
+        :drawsPowerFrom :Divine .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Club
+:Club rdf:type owl:NamedIndividual ,
+               :WeaponType ;
+      :deals :Bludgeon .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Crossbow
+:Crossbow rdf:type owl:NamedIndividual ,
+                   :WeaponType ;
+          :deals :Pierce .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Dagger
+:Dagger rdf:type owl:NamedIndividual ,
+                 :WeaponType ;
+        :deals :Pierce ,
+               :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Dark
+:Dark rdf:type owl:NamedIndividual ,
+               :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Democracy
+:Democracy rdf:type owl:NamedIndividual ,
+                    :Leadership .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Desert
+:Desert rdf:type owl:NamedIndividual ,
+                 :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Divine
+:Divine rdf:type owl:NamedIndividual ,
+                 :MagicSource ;
+        :channels :Light .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Dragonborn
+:Dragonborn rdf:type owl:NamedIndividual ,
+                     :Race ;
+            :canBe :Enemy ,
+                   :Hero ;
+            :hasAbility :NightVision ;
+            :livesFor :Average ;
+            :moves :Medium ;
+            :naturalHabitat :Mountain .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Drow
+:Drow rdf:type owl:NamedIndividual ,
+               :Race ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :canBe ;
+                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                     owl:oneOf ( :Enemy
+                                               )
+                                   ]
+               ] ;
+      :canBe :Enemy ;
+      :hasAbility :NightVision ,
+                  :SuperHearing ;
+      :livesFor :Eternal ;
+      :moves :Fast ;
+      :naturalHabitat :Cave .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Druid
+:Druid rdf:type owl:NamedIndividual ,
+                :CharacterClass ;
+       :canWield :Staff ;
+       :drawsPowerFrom :Nature .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Dwarf
+:Dwarf rdf:type owl:NamedIndividual ,
+                :Race ;
+       :canBe :Enemy ,
+              :Hero ;
+       :hasAbility :NightVision ,
+                   :SuperStrength ;
+       :livesFor :Long ;
+       :moves :Slow ;
+       :naturalHabitat :Mountain .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Elara
+:Elara rdf:type owl:NamedIndividual ,
+                :Character ;
+       :hasClass :Wizard ;
+       :hasRace :Drow ;
+       :wields :Staff .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Electric
+:Electric rdf:type owl:NamedIndividual ,
+                   :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Elf
+:Elf rdf:type owl:NamedIndividual ,
+              :Race ;
+     :canBe :Enemy ,
+            :Hero ;
+     :hasAbility :SuperHearing ;
+     :livesFor :Eternal ;
+     :moves :Fast ;
+     :naturalHabitat :Forest .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Enemy
+:Enemy rdf:type owl:NamedIndividual ,
+                :EntityType ;
+       owl:differentFrom :Hero .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Eternal
+:Eternal rdf:type owl:NamedIndividual ,
+                  :Lifespan ;
+         :livesLongerThan :Long .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Expert
+:Expert rdf:type owl:NamedIndividual ,
+                 :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Fae
+:Fae rdf:type owl:NamedIndividual ,
+              :Race ;
+     :canBe :Enemy ,
+            :Hero ;
+     :hasAbility :Flying ;
+     :livesFor :Eternal ;
+     :moves :SuperFast ;
+     :naturalHabitat :Forest .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Fan
+:Fan rdf:type owl:NamedIndividual ,
+              :WeaponType ;
+     :deals :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Farmer
+:Farmer rdf:type owl:NamedIndividual ,
+                 :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Fast
+:Fast rdf:type owl:NamedIndividual ,
+               :Speed ;
+      :fasterThan :Medium .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Fighter
+:Fighter rdf:type owl:NamedIndividual ,
+                  :CharacterClass ;
+         :canWield :Axe ,
+                   :BattleAxe ,
+                   :Bow ,
+                   :Claymore ,
+                   :Club ,
+                   :Crossbow ,
+                   :Dagger ,
+                   :Fan ,
+                   :Flail ,
+                   :Gauntlet ,
+                   :Halberd ,
+                   :Hammer ,
+                   :Javelin ,
+                   :Mace ,
+                   :Morningstar ,
+                   :Sai ,
+                   :Scythe ,
+                   :Shield ,
+                   :Sickle ,
+                   :Slingshot ,
+                   :Spear ,
+                   :Sword ,
+                   :ThrowingKnife ,
+                   :Whip .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Fire
+:Fire rdf:type owl:NamedIndividual ,
+               :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Flail
+:Flail rdf:type owl:NamedIndividual ,
+                :WeaponType ;
+       :deals :Bludgeon .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Flying
+:Flying rdf:type owl:NamedIndividual ,
+                 :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Forest
+:Forest rdf:type owl:NamedIndividual ,
+                 :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Gauntlet
+:Gauntlet rdf:type owl:NamedIndividual ,
+                   :WeaponType ;
+          :deals :Bludgeon .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Giant
+:Giant rdf:type owl:NamedIndividual ,
+                :Race ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :canBe ;
+                  owl:allValuesFrom [ rdf:type owl:Class ;
+                                      owl:oneOf ( :Enemy
+                                                )
+                                    ]
+                ] ;
+       :canBe :Enemy ;
+       :hasAbility :SuperStrength ;
+       :livesFor :Long ;
+       :moves :Slow ;
+       :naturalHabitat :Tundra .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Gnome
+:Gnome rdf:type owl:NamedIndividual ,
+                :Race ;
+       :canBe :Enemy ,
+              :Hero ;
+       :livesFor :Eternal ;
+       :moves :Slow ;
+       :naturalHabitat :Forest .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Goblin
+:Goblin rdf:type owl:NamedIndividual ,
+                 :Race ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :canBe ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Enemy
+                                                 )
+                                     ]
+                 ] ;
+        :canBe :Enemy ;
+        :hasAbility :NightVision ;
+        :livesFor :Short ;
+        :moves :Slow ;
+        :naturalHabitat :Cave .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Grandmaster
+:Grandmaster rdf:type owl:NamedIndividual ,
+                      :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Halberd
+:Halberd rdf:type owl:NamedIndividual ,
+                  :WeaponType ;
+         :deals :Pierce ,
+                :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Halfling
+:Halfling rdf:type owl:NamedIndividual ,
+                   :Race ;
+          :canBe :Enemy ,
+                 :Hero ;
+          :livesFor :Long ;
+          :moves :Slow ;
+          :naturalHabitat :Forest .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Hammer
+:Hammer rdf:type owl:NamedIndividual ,
+                 :WeaponType ;
+        :deals :Bludgeon .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Hell
+:Hell rdf:type owl:NamedIndividual ,
+               :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Hero
+:Hero rdf:type owl:NamedIndividual ,
+               :EntityType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Human
+:Human rdf:type owl:NamedIndividual ,
+                :Race ;
+       :canBe :Enemy ,
+              :Hero ;
+       :livesFor :Average ;
+       :moves :Medium ;
+       :naturalHabitat :Cave ,
+                       :Desert ,
+                       :Forest ,
+                       :Hell ,
+                       :Mountain ,
+                       :Ocean ,
+                       :Swamp ,
+                       :Tundra .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Hunter
+:Hunter rdf:type owl:NamedIndividual ,
+                 :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Ice
+:Ice rdf:type owl:NamedIndividual ,
+              :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Javelin
+:Javelin rdf:type owl:NamedIndividual ,
+                  :WeaponType ;
+         :deals :Pierce .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Kobold
+:Kobold rdf:type owl:NamedIndividual ,
+                 :Race ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :canBe ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Enemy
+                                                 )
+                                     ]
+                 ] ;
+        :canBe :Enemy ;
+        :hasAbility :Flying ;
+        :livesFor :Short ;
+        :moves :Fast ;
+        :naturalHabitat :Cave .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Lacerate
+:Lacerate rdf:type owl:NamedIndividual ,
+                   :AttackType ;
+          :applies :Physical .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#LawfulEvil
+:LawfulEvil rdf:type owl:NamedIndividual ,
+                     :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#LawfulGood
+:LawfulGood rdf:type owl:NamedIndividual ,
+                     :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#LawfulNeutral
+:LawfulNeutral rdf:type owl:NamedIndividual ,
+                        :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Light
+:Light rdf:type owl:NamedIndividual ,
+                :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Lizardfolk
+:Lizardfolk rdf:type owl:NamedIndividual ,
+                     :Race ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :canBe ;
+                       owl:allValuesFrom [ rdf:type owl:Class ;
+                                           owl:oneOf ( :Enemy
+                                                     )
+                                         ]
+                     ] ;
+            :canBe :Enemy ;
+            :hasAbility :SuperStrength ;
+            :livesFor :Short ;
+            :moves :SuperFast ;
+            :naturalHabitat :Desert .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Long
+:Long rdf:type owl:NamedIndividual ,
+               :Lifespan ;
+      :livesLongerThan :Average .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Lumberjack
+:Lumberjack rdf:type owl:NamedIndividual ,
+                     :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Mace
+:Mace rdf:type owl:NamedIndividual ,
+               :WeaponType ;
+      :deals :Bludgeon ,
+             :Lacerate .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Magic
+:Magic rdf:type owl:NamedIndividual ,
+                :AttackType ;
+       :applies :Dark ,
+                :Electric ,
+                :Fire ,
+                :Ice ,
+                :Light ,
+                :Water ,
+                :Wind .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Malrik
+:Malrik rdf:type owl:NamedIndividual ,
+                 :Character ;
+        :hasClass :Wizard ;
+        :hasRace :Drow ;
+        :wields :Sword .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Master
+:Master rdf:type owl:NamedIndividual ,
+                 :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Mayor
+:Mayor rdf:type owl:NamedIndividual ,
+                :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Medium
+:Medium rdf:type owl:NamedIndividual ,
+                 :Speed ;
+        :fasterThan :Slow .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Mercenary
+:Mercenary rdf:type owl:NamedIndividual ,
+                    :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Merchant
+:Merchant rdf:type owl:NamedIndividual ,
+                   :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Mermaid
+:Mermaid rdf:type owl:NamedIndividual ,
+                  :Race ;
+         :canBe :Enemy ,
+                :Hero ;
+         :hasAbility :UnderwaterBreathing ;
+         :livesFor :Average ;
+         :moves :Fast ;
+         :naturalHabitat :Ocean .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Monarchy
+:Monarchy rdf:type owl:NamedIndividual ,
+                   :Leadership .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Monk
+:Monk rdf:type owl:NamedIndividual ,
+               :CharacterClass ;
+      :canWield :Staff ;
+      :drawsPowerFrom :Divine .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Morningstar
+:Morningstar rdf:type owl:NamedIndividual ,
+                      :WeaponType ;
+             :deals :Bludgeon ,
+                    :Pierce .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Mountain
+:Mountain rdf:type owl:NamedIndividual ,
+                   :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Nature
+:Nature rdf:type owl:NamedIndividual ,
+                 :MagicSource ;
+        :channels :Water ,
+                  :Wind .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#NeutralEvil
+:NeutralEvil rdf:type owl:NamedIndividual ,
+                      :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#NeutralGood
+:NeutralGood rdf:type owl:NamedIndividual ,
+                      :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#NightVision
+:NightVision rdf:type owl:NamedIndividual ,
+                      :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Novice
+:Novice rdf:type owl:NamedIndividual ,
+                 :SkillRank .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Ocean
+:Ocean rdf:type owl:NamedIndividual ,
+                :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Oligarchy
+:Oligarchy rdf:type owl:NamedIndividual ,
+                    :Leadership .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Orc
+:Orc rdf:type owl:NamedIndividual ,
+              :Race ,
+              [ rdf:type owl:Restriction ;
+                owl:onProperty :canBe ;
+                owl:allValuesFrom [ rdf:type owl:Class ;
+                                    owl:oneOf ( :Enemy
+                                              )
+                                  ]
+              ] ;
+     :canBe :Enemy ;
+     :hasAbility :SuperStrength ;
+     :livesFor :Long ;
+     :moves :Medium ;
+     :naturalHabitat :Swamp .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Pact
+:Pact rdf:type owl:NamedIndividual ,
+               :MagicSource ;
+      :channels :Dark .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Paladin
+:Paladin rdf:type owl:NamedIndividual ,
+                  :CharacterClass ;
+         :canWield :Axe ,
+                   :BattleAxe ,
+                   :Bow ,
+                   :Claymore ,
+                   :Club ,
+                   :Crossbow ,
+                   :Dagger ,
+                   :Fan ,
+                   :Flail ,
+                   :Gauntlet ,
+                   :Halberd ,
+                   :Hammer ,
+                   :Javelin ,
+                   :Mace ,
+                   :Morningstar ,
+                   :Sai ,
+                   :Scythe ,
+                   :Shield ,
+                   :Sickle ,
+                   :Slingshot ,
+                   :Spear ,
+                   :Sword ,
+                   :ThrowingKnife ,
+                   :Whip .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Physical
+:Physical rdf:type owl:NamedIndividual ,
+                   :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Pierce
+:Pierce rdf:type owl:NamedIndividual ,
+                 :AttackType ;
+        :applies :Physical .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Psionic
+:Psionic rdf:type owl:NamedIndividual ,
+                  :MagicSource ;
+         :channels :Physical .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Ranger
+:Ranger rdf:type owl:NamedIndividual ,
+                 :CharacterClass ;
+        :canWield :Axe ,
+                  :BattleAxe ,
+                  :Bow ,
+                  :Claymore ,
+                  :Club ,
+                  :Crossbow ,
+                  :Dagger ,
+                  :Fan ,
+                  :Flail ,
+                  :Gauntlet ,
+                  :Halberd ,
+                  :Hammer ,
+                  :Javelin ,
+                  :Mace ,
+                  :Morningstar ,
+                  :Sai ,
+                  :Scythe ,
+                  :Shield ,
+                  :Sickle ,
+                  :Slingshot ,
+                  :Spear ,
+                  :Sword ,
+                  :ThrowingKnife ,
+                  :Whip .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Rogue
+:Rogue rdf:type owl:NamedIndividual ,
+                :CharacterClass ;
+       :canWield :Axe ,
+                 :BattleAxe ,
+                 :Bow ,
+                 :Claymore ,
+                 :Club ,
+                 :Crossbow ,
+                 :Dagger ,
+                 :Fan ,
+                 :Flail ,
+                 :Gauntlet ,
+                 :Halberd ,
+                 :Hammer ,
+                 :Javelin ,
+                 :Mace ,
+                 :Morningstar ,
+                 :Sai ,
+                 :Scythe ,
+                 :Shield ,
+                 :Sickle ,
+                 :Slingshot ,
+                 :Spear ,
+                 :Sword ,
+                 :ThrowingKnife ,
+                 :Whip .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Sai
+:Sai rdf:type owl:NamedIndividual ,
+              :WeaponType ;
+     :deals :Pierce ,
+            :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Sailor
+:Sailor rdf:type owl:NamedIndividual ,
+                 :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Scythe
+:Scythe rdf:type owl:NamedIndividual ,
+                 :WeaponType ;
+        :deals :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Shield
+:Shield rdf:type owl:NamedIndividual ,
+                 :WeaponType ;
+        :deals :Bludgeon .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Short
+:Short rdf:type owl:NamedIndividual ,
+                :Lifespan .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Sickle
+:Sickle rdf:type owl:NamedIndividual ,
+                 :WeaponType ;
+        :deals :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Siren
+:Siren rdf:type owl:NamedIndividual ,
+                :Race ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :canBe ;
+                  owl:allValuesFrom [ rdf:type owl:Class ;
+                                      owl:oneOf ( :Enemy
+                                                )
+                                    ]
+                ] ;
+       :canBe :Enemy ;
+       :hasAbility :UnderwaterBreathing ;
+       :livesFor :Long ;
+       :moves :Fast ;
+       :naturalHabitat :Ocean .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Slash
+:Slash rdf:type owl:NamedIndividual ,
+                :AttackType ;
+       :applies :Physical .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Slingshot
+:Slingshot rdf:type owl:NamedIndividual ,
+                    :WeaponType ;
+           :deals :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Slow
+:Slow rdf:type owl:NamedIndividual ,
+               :Speed .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Soldier
+:Soldier rdf:type owl:NamedIndividual ,
+                  :Occupation .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Sorcerer
+:Sorcerer rdf:type owl:NamedIndividual ,
+                   :CharacterClass ;
+          :canWield :Catalyst ,
+                    :Staff ;
+          :drawsPowerFrom :Arcane ,
+                          :Blood ,
+                          :Nature ,
+                          :Pact ,
+                          :Psionic .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Spear
+:Spear rdf:type owl:NamedIndividual ,
+                :WeaponType ;
+       :deals :Pierce ,
+              :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Staff
+:Staff rdf:type owl:NamedIndividual ,
+                :MagicFocus ;
+       :deals :Magic .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#SuperFast
+:SuperFast rdf:type owl:NamedIndividual ,
+                    :Speed ;
+           :fasterThan :Fast .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#SuperHearing
+:SuperHearing rdf:type owl:NamedIndividual ,
+                       :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#SuperStrength
+:SuperStrength rdf:type owl:NamedIndividual ,
+                        :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Swamp
+:Swamp rdf:type owl:NamedIndividual ,
+                :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Sword
+:Sword rdf:type owl:NamedIndividual ,
+                :WeaponType ;
+       :deals :Pierce ,
+              :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Theocracy
+:Theocracy rdf:type owl:NamedIndividual ,
+                    :Leadership .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Thorin
+:Thorin rdf:type owl:NamedIndividual ,
+                 :Character ;
+        :hasClass :Fighter ;
+        :hasRace :Dwarf ;
+        :wields :Axe .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#ThrowingKnife
+:ThrowingKnife rdf:type owl:NamedIndividual ,
+                        :WeaponType ;
+               :deals :Pierce ,
+                      :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Tiefling
+:Tiefling rdf:type owl:NamedIndividual ,
+                   :Race ;
+          :canBe :Enemy ,
+                 :Hero ;
+          :hasAbility :NightVision ;
+          :livesFor :Long ;
+          :moves :Medium ;
+          :naturalHabitat :Hell .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#TrueNeutral
+:TrueNeutral rdf:type owl:NamedIndividual ,
+                      :MoralAlignment .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Tundra
+:Tundra rdf:type owl:NamedIndividual ,
+                 :Area .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#UnderwaterBreathing
+:UnderwaterBreathing rdf:type owl:NamedIndividual ,
+                              :SpecialAbility .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Warlock
+:Warlock rdf:type owl:NamedIndividual ,
+                  :CharacterClass ;
+         :canWield :Axe ,
+                   :BattleAxe ,
+                   :Bow ,
+                   :Catalyst ,
+                   :Claymore ,
+                   :Club ,
+                   :Crossbow ,
+                   :Dagger ,
+                   :Fan ,
+                   :Flail ,
+                   :Gauntlet ,
+                   :Halberd ,
+                   :Hammer ,
+                   :Javelin ,
+                   :Mace ,
+                   :Morningstar ,
+                   :Sai ,
+                   :Scythe ,
+                   :Shield ,
+                   :Sickle ,
+                   :Slingshot ,
+                   :Spear ,
+                   :Staff ,
+                   :Sword ,
+                   :ThrowingKnife ,
+                   :Whip ;
+         :drawsPowerFrom :Pact .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Water
+:Water rdf:type owl:NamedIndividual ,
+                :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Whip
+:Whip rdf:type owl:NamedIndividual ,
+               :WeaponType ;
+      :deals :Slash .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Wind
+:Wind rdf:type owl:NamedIndividual ,
+               :DamageType .
+
+
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#Wizard
+:Wizard rdf:type owl:NamedIndividual ,
+                 :CharacterClass ;
+        :canWield :Catalyst ,
+                  :Staff ;
+        :drawsPowerFrom :Arcane .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Area
+                :AttackType
+                :Character
+                :CharacterClass
+                :DamageType
+                :EntityType
+                :Leadership
+                :Lifespan
+                :MagicSource
+                :MoralAlignment
+                :Occupation
+                :Race
+                :SkillRank
+                :SpecialAbility
+                :Speed
+                :WeaponType
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Amateur
+                        :Apprentice
+                        :Expert
+                        :Grandmaster
+                        :Master
+                        :Novice
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Arcane
+                        :Blood
+                        :Divine
+                        :Nature
+                        :Pact
+                        :Psionic
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Artificer
+                        :Barbarian
+                        :Bard
+                        :Cleric
+                        :Druid
+                        :Fighter
+                        :Monk
+                        :Paladin
+                        :Ranger
+                        :Rogue
+                        :Sorcerer
+                        :Warlock
+                        :Wizard
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Average
+                        :Eternal
+                        :Long
+                        :Short
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Axe
+                        :BattleAxe
+                        :Bow
+                        :Catalyst
+                        :Claymore
+                        :Club
+                        :Crossbow
+                        :Dagger
+                        :Fan
+                        :Flail
+                        :Gauntlet
+                        :Halberd
+                        :Hammer
+                        :Javelin
+                        :Mace
+                        :Morningstar
+                        :Sai
+                        :Scythe
+                        :Shield
+                        :Sickle
+                        :Slingshot
+                        :Spear
+                        :Staff
+                        :Sword
+                        :ThrowingKnife
+                        :Whip
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Baker
+                        :Blacksmith
+                        :BountyHunter
+                        :Farmer
+                        :Hunter
+                        :Lumberjack
+                        :Mayor
+                        :Mercenary
+                        :Merchant
+                        :Sailor
+                        :Soldier
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Bludgeon
+                        :Lacerate
+                        :Magic
+                        :Pierce
+                        :Slash
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Cave
+                        :Desert
+                        :Forest
+                        :Hell
+                        :Mountain
+                        :Ocean
+                        :Swamp
+                        :Tundra
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :ChaoticEvil
+                        :ChaoticGood
+                        :ChaoticNeutral
+                        :LawfulEvil
+                        :LawfulGood
+                        :LawfulNeutral
+                        :NeutralEvil
+                        :NeutralGood
+                        :TrueNeutral
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Dark
+                        :Electric
+                        :Fire
+                        :Ice
+                        :Light
+                        :Physical
+                        :Water
+                        :Wind
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Democracy
+                        :Monarchy
+                        :Oligarchy
+                        :Theocracy
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Dragonborn
+                        :Drow
+                        :Dwarf
+                        :Elf
+                        :Fae
+                        :Giant
+                        :Gnome
+                        :Goblin
+                        :Halfling
+                        :Human
+                        :Kobold
+                        :Lizardfolk
+                        :Mermaid
+                        :Orc
+                        :Siren
+                        :Tiefling
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Fast
+                        :Medium
+                        :Slow
+                        :SuperFast
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Flying
+                        :NightVision
+                        :SuperHearing
+                        :SuperStrength
+                        :UnderwaterBreathing
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

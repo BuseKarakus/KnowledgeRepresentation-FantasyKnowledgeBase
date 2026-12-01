@@ -1,0 +1,609 @@
+% Fantasy character knowledge base: facts (generated from proposal Tables 2-7)
+% Nemo syntax. Constants are lowercase identifiers.
+
+% --- CharacterClass ---
+characterClass(fighter) .
+characterClass(ranger) .
+characterClass(wizard) .
+characterClass(cleric) .
+characterClass(artificer) .
+characterClass(barbarian) .
+characterClass(bard) .
+characterClass(warlock) .
+characterClass(druid) .
+characterClass(monk) .
+characterClass(paladin) .
+characterClass(rogue) .
+characterClass(sorcerer) .
+
+% --- Race ---
+race(dragonborn) .
+race(dwarf) .
+race(elf) .
+race(drow) .
+race(gnome) .
+race(halfling) .
+race(human) .
+race(tiefling) .
+race(fae) .
+race(orc) .
+race(goblin) .
+race(lizardfolk) .
+race(kobold) .
+race(mermaid) .
+race(siren) .
+race(giant) .
+
+% --- AttackType ---
+attackType(slash) .
+attackType(pierce) .
+attackType(bludgeon) .
+attackType(lacerate) .
+attackType(magic) .
+
+% --- DamageType ---
+damageType(physical) .
+damageType(fire) .
+damageType(ice) .
+damageType(electric) .
+damageType(wind) .
+damageType(water) .
+damageType(light) .
+damageType(dark) .
+
+% --- MagicSource ---
+magicSource(arcane) .
+magicSource(divine) .
+magicSource(nature) .
+magicSource(blood) .
+magicSource(pact) .
+magicSource(psionic) .
+
+% --- Area ---
+area(swamp) .
+area(mountain) .
+area(cave) .
+area(forest) .
+area(ocean) .
+area(desert) .
+area(tundra) .
+area(hell) .
+
+% --- Lifespan ---
+lifespan(short) .
+lifespan(average) .
+lifespan(long) .
+lifespan(eternal) .
+
+% --- Speed ---
+speed(slow) .
+speed(medium) .
+speed(fast) .
+speed(superFast) .
+
+% --- SpecialAbility ---
+specialAbility(nightVision) .
+specialAbility(flying) .
+specialAbility(underwaterBreathing) .
+specialAbility(superStrength) .
+specialAbility(superHearing) .
+
+% --- Leadership ---
+leadership(monarchy) .
+leadership(oligarchy) .
+leadership(democracy) .
+leadership(theocracy) .
+
+% --- EntityType ---
+entityType(hero) .
+entityType(enemy) .
+
+% --- SkillRank ---
+skillRank(amateur) .
+skillRank(novice) .
+skillRank(apprentice) .
+skillRank(expert) .
+skillRank(master) .
+skillRank(grandmaster) .
+
+% --- Occupation ---
+occupation(blacksmith) .
+occupation(farmer) .
+occupation(mayor) .
+occupation(soldier) .
+occupation(bountyHunter) .
+occupation(merchant) .
+occupation(mercenary) .
+occupation(sailor) .
+occupation(baker) .
+occupation(hunter) .
+occupation(lumberjack) .
+
+% --- MoralAlignment ---
+moralAlignment(lawfulGood) .
+moralAlignment(lawfulNeutral) .
+moralAlignment(lawfulEvil) .
+moralAlignment(neutralGood) .
+moralAlignment(neutralNeutral) .
+moralAlignment(neutralEvil) .
+moralAlignment(chaoticGood) .
+moralAlignment(chaoticNeutral) .
+moralAlignment(chaoticEvil) .
+
+% --- WeaponType ---
+weaponType(slingshot) .
+weaponType(whip) .
+weaponType(sickle) .
+weaponType(scythe) .
+weaponType(fan) .
+weaponType(bow) .
+weaponType(crossbow) .
+weaponType(javelin) .
+weaponType(hammer) .
+weaponType(flail) .
+weaponType(gauntlet) .
+weaponType(shield) .
+weaponType(club) .
+weaponType(sword) .
+weaponType(dagger) .
+weaponType(spear) .
+weaponType(claymore) .
+weaponType(halberd) .
+weaponType(sai) .
+weaponType(throwingKnife) .
+weaponType(axe) .
+weaponType(battleAxe) .
+weaponType(morningstar) .
+weaponType(mace) .
+weaponType(catalyst) .
+weaponType(staff) .
+
+% --- magic foci (closed list) ---
+magicFocus(catalyst) .
+magicFocus(staff) .
+
+% --- deals ---
+deals(slingshot, slash) .
+deals(whip, slash) .
+deals(sickle, slash) .
+deals(scythe, slash) .
+deals(fan, slash) .
+deals(bow, pierce) .
+deals(crossbow, pierce) .
+deals(javelin, pierce) .
+deals(hammer, bludgeon) .
+deals(flail, bludgeon) .
+deals(gauntlet, bludgeon) .
+deals(shield, bludgeon) .
+deals(club, bludgeon) .
+deals(sword, slash) .
+deals(sword, pierce) .
+deals(dagger, slash) .
+deals(dagger, pierce) .
+deals(spear, slash) .
+deals(spear, pierce) .
+deals(claymore, slash) .
+deals(claymore, pierce) .
+deals(halberd, slash) .
+deals(halberd, pierce) .
+deals(sai, slash) .
+deals(sai, pierce) .
+deals(throwingKnife, slash) .
+deals(throwingKnife, pierce) .
+deals(axe, slash) .
+deals(axe, lacerate) .
+deals(battleAxe, slash) .
+deals(battleAxe, lacerate) .
+deals(morningstar, bludgeon) .
+deals(morningstar, pierce) .
+deals(mace, bludgeon) .
+deals(mace, lacerate) .
+deals(catalyst, magic) .
+deals(staff, magic) .
+
+% --- applies ---
+applies(slash, physical) .
+applies(pierce, physical) .
+applies(bludgeon, physical) .
+applies(lacerate, physical) .
+applies(magic, fire) .
+applies(magic, ice) .
+applies(magic, electric) .
+applies(magic, wind) .
+applies(magic, water) .
+applies(magic, light) .
+applies(magic, dark) .
+
+% --- channels ---
+channels(arcane, fire) .
+channels(arcane, ice) .
+channels(arcane, electric) .
+channels(divine, light) .
+channels(nature, water) .
+channels(nature, wind) .
+channels(blood, dark) .
+channels(blood, fire) .
+channels(pact, dark) .
+channels(psionic, physical) .
+
+% --- canWield ---
+canWield(wizard, catalyst) .
+canWield(wizard, staff) .
+canWield(cleric, catalyst) .
+canWield(cleric, staff) .
+canWield(sorcerer, catalyst) .
+canWield(sorcerer, staff) .
+canWield(bard, staff) .
+canWield(druid, staff) .
+canWield(monk, staff) .
+canWield(artificer, slingshot) .
+canWield(artificer, whip) .
+canWield(artificer, sickle) .
+canWield(artificer, scythe) .
+canWield(artificer, fan) .
+canWield(artificer, bow) .
+canWield(artificer, crossbow) .
+canWield(artificer, javelin) .
+canWield(artificer, hammer) .
+canWield(artificer, flail) .
+canWield(artificer, gauntlet) .
+canWield(artificer, shield) .
+canWield(artificer, club) .
+canWield(artificer, sword) .
+canWield(artificer, dagger) .
+canWield(artificer, spear) .
+canWield(artificer, claymore) .
+canWield(artificer, halberd) .
+canWield(artificer, sai) .
+canWield(artificer, throwingKnife) .
+canWield(artificer, axe) .
+canWield(artificer, battleAxe) .
+canWield(artificer, morningstar) .
+canWield(artificer, mace) .
+canWield(artificer, catalyst) .
+canWield(artificer, staff) .
+canWield(warlock, slingshot) .
+canWield(warlock, whip) .
+canWield(warlock, sickle) .
+canWield(warlock, scythe) .
+canWield(warlock, fan) .
+canWield(warlock, bow) .
+canWield(warlock, crossbow) .
+canWield(warlock, javelin) .
+canWield(warlock, hammer) .
+canWield(warlock, flail) .
+canWield(warlock, gauntlet) .
+canWield(warlock, shield) .
+canWield(warlock, club) .
+canWield(warlock, sword) .
+canWield(warlock, dagger) .
+canWield(warlock, spear) .
+canWield(warlock, claymore) .
+canWield(warlock, halberd) .
+canWield(warlock, sai) .
+canWield(warlock, throwingKnife) .
+canWield(warlock, axe) .
+canWield(warlock, battleAxe) .
+canWield(warlock, morningstar) .
+canWield(warlock, mace) .
+canWield(warlock, catalyst) .
+canWield(warlock, staff) .
+canWield(fighter, slingshot) .
+canWield(fighter, whip) .
+canWield(fighter, sickle) .
+canWield(fighter, scythe) .
+canWield(fighter, fan) .
+canWield(fighter, bow) .
+canWield(fighter, crossbow) .
+canWield(fighter, javelin) .
+canWield(fighter, hammer) .
+canWield(fighter, flail) .
+canWield(fighter, gauntlet) .
+canWield(fighter, shield) .
+canWield(fighter, club) .
+canWield(fighter, sword) .
+canWield(fighter, dagger) .
+canWield(fighter, spear) .
+canWield(fighter, claymore) .
+canWield(fighter, halberd) .
+canWield(fighter, sai) .
+canWield(fighter, throwingKnife) .
+canWield(fighter, axe) .
+canWield(fighter, battleAxe) .
+canWield(fighter, morningstar) .
+canWield(fighter, mace) .
+canWield(ranger, slingshot) .
+canWield(ranger, whip) .
+canWield(ranger, sickle) .
+canWield(ranger, scythe) .
+canWield(ranger, fan) .
+canWield(ranger, bow) .
+canWield(ranger, crossbow) .
+canWield(ranger, javelin) .
+canWield(ranger, hammer) .
+canWield(ranger, flail) .
+canWield(ranger, gauntlet) .
+canWield(ranger, shield) .
+canWield(ranger, club) .
+canWield(ranger, sword) .
+canWield(ranger, dagger) .
+canWield(ranger, spear) .
+canWield(ranger, claymore) .
+canWield(ranger, halberd) .
+canWield(ranger, sai) .
+canWield(ranger, throwingKnife) .
+canWield(ranger, axe) .
+canWield(ranger, battleAxe) .
+canWield(ranger, morningstar) .
+canWield(ranger, mace) .
+canWield(barbarian, slingshot) .
+canWield(barbarian, whip) .
+canWield(barbarian, sickle) .
+canWield(barbarian, scythe) .
+canWield(barbarian, fan) .
+canWield(barbarian, bow) .
+canWield(barbarian, crossbow) .
+canWield(barbarian, javelin) .
+canWield(barbarian, hammer) .
+canWield(barbarian, flail) .
+canWield(barbarian, gauntlet) .
+canWield(barbarian, shield) .
+canWield(barbarian, club) .
+canWield(barbarian, sword) .
+canWield(barbarian, dagger) .
+canWield(barbarian, spear) .
+canWield(barbarian, claymore) .
+canWield(barbarian, halberd) .
+canWield(barbarian, sai) .
+canWield(barbarian, throwingKnife) .
+canWield(barbarian, axe) .
+canWield(barbarian, battleAxe) .
+canWield(barbarian, morningstar) .
+canWield(barbarian, mace) .
+canWield(rogue, slingshot) .
+canWield(rogue, whip) .
+canWield(rogue, sickle) .
+canWield(rogue, scythe) .
+canWield(rogue, fan) .
+canWield(rogue, bow) .
+canWield(rogue, crossbow) .
+canWield(rogue, javelin) .
+canWield(rogue, hammer) .
+canWield(rogue, flail) .
+canWield(rogue, gauntlet) .
+canWield(rogue, shield) .
+canWield(rogue, club) .
+canWield(rogue, sword) .
+canWield(rogue, dagger) .
+canWield(rogue, spear) .
+canWield(rogue, claymore) .
+canWield(rogue, halberd) .
+canWield(rogue, sai) .
+canWield(rogue, throwingKnife) .
+canWield(rogue, axe) .
+canWield(rogue, battleAxe) .
+canWield(rogue, morningstar) .
+canWield(rogue, mace) .
+canWield(paladin, slingshot) .
+canWield(paladin, whip) .
+canWield(paladin, sickle) .
+canWield(paladin, scythe) .
+canWield(paladin, fan) .
+canWield(paladin, bow) .
+canWield(paladin, crossbow) .
+canWield(paladin, javelin) .
+canWield(paladin, hammer) .
+canWield(paladin, flail) .
+canWield(paladin, gauntlet) .
+canWield(paladin, shield) .
+canWield(paladin, club) .
+canWield(paladin, sword) .
+canWield(paladin, dagger) .
+canWield(paladin, spear) .
+canWield(paladin, claymore) .
+canWield(paladin, halberd) .
+canWield(paladin, sai) .
+canWield(paladin, throwingKnife) .
+canWield(paladin, axe) .
+canWield(paladin, battleAxe) .
+canWield(paladin, morningstar) .
+canWield(paladin, mace) .
+
+% --- drawsPowerFrom ---
+drawsPowerFrom(wizard, arcane) .
+drawsPowerFrom(cleric, divine) .
+drawsPowerFrom(sorcerer, arcane) .
+drawsPowerFrom(sorcerer, pact) .
+drawsPowerFrom(sorcerer, blood) .
+drawsPowerFrom(sorcerer, psionic) .
+drawsPowerFrom(sorcerer, nature) .
+drawsPowerFrom(bard, nature) .
+drawsPowerFrom(druid, nature) .
+drawsPowerFrom(monk, divine) .
+drawsPowerFrom(artificer, arcane) .
+drawsPowerFrom(warlock, pact) .
+
+% --- naturalHabitat ---
+naturalHabitat(dragonborn, mountain) .
+naturalHabitat(dwarf, mountain) .
+naturalHabitat(elf, forest) .
+naturalHabitat(drow, cave) .
+naturalHabitat(gnome, forest) .
+naturalHabitat(halfling, forest) .
+naturalHabitat(human, swamp) .
+naturalHabitat(human, mountain) .
+naturalHabitat(human, cave) .
+naturalHabitat(human, forest) .
+naturalHabitat(human, ocean) .
+naturalHabitat(human, desert) .
+naturalHabitat(human, tundra) .
+naturalHabitat(human, hell) .
+naturalHabitat(tiefling, hell) .
+naturalHabitat(fae, forest) .
+naturalHabitat(orc, swamp) .
+naturalHabitat(goblin, cave) .
+naturalHabitat(lizardfolk, desert) .
+naturalHabitat(kobold, cave) .
+naturalHabitat(mermaid, ocean) .
+naturalHabitat(siren, ocean) .
+naturalHabitat(giant, tundra) .
+
+% --- hasAbility ---
+hasAbility(dragonborn, nightVision) .
+hasAbility(dwarf, nightVision) .
+hasAbility(dwarf, superStrength) .
+hasAbility(elf, superHearing) .
+hasAbility(drow, nightVision) .
+hasAbility(drow, superHearing) .
+hasAbility(tiefling, nightVision) .
+hasAbility(fae, flying) .
+hasAbility(orc, superStrength) .
+hasAbility(goblin, nightVision) .
+hasAbility(lizardfolk, superStrength) .
+hasAbility(kobold, flying) .
+hasAbility(mermaid, underwaterBreathing) .
+hasAbility(siren, underwaterBreathing) .
+hasAbility(giant, superStrength) .
+
+% --- livesFor ---
+livesFor(dragonborn, average) .
+livesFor(dwarf, long) .
+livesFor(elf, eternal) .
+livesFor(drow, eternal) .
+livesFor(gnome, eternal) .
+livesFor(halfling, long) .
+livesFor(human, average) .
+livesFor(tiefling, long) .
+livesFor(fae, eternal) .
+livesFor(orc, long) .
+livesFor(goblin, short) .
+livesFor(lizardfolk, short) .
+livesFor(kobold, short) .
+livesFor(mermaid, average) .
+livesFor(siren, long) .
+livesFor(giant, long) .
+
+% --- moves ---
+moves(dragonborn, medium) .
+moves(dwarf, slow) .
+moves(elf, fast) .
+moves(drow, fast) .
+moves(gnome, slow) .
+moves(halfling, slow) .
+moves(human, medium) .
+moves(tiefling, medium) .
+moves(fae, superFast) .
+moves(orc, medium) .
+moves(goblin, slow) .
+moves(lizardfolk, superFast) .
+moves(kobold, fast) .
+moves(mermaid, fast) .
+moves(siren, fast) .
+moves(giant, slow) .
+
+% --- canBe ---
+canBe(dragonborn, hero) .
+canBe(dragonborn, enemy) .
+canBe(dwarf, hero) .
+canBe(dwarf, enemy) .
+canBe(elf, hero) .
+canBe(elf, enemy) .
+canBe(drow, enemy) .
+canBe(gnome, hero) .
+canBe(gnome, enemy) .
+canBe(halfling, hero) .
+canBe(halfling, enemy) .
+canBe(human, hero) .
+canBe(human, enemy) .
+canBe(tiefling, hero) .
+canBe(tiefling, enemy) .
+canBe(fae, hero) .
+canBe(fae, enemy) .
+canBe(orc, enemy) .
+canBe(goblin, enemy) .
+canBe(lizardfolk, enemy) .
+canBe(kobold, enemy) .
+canBe(mermaid, hero) .
+canBe(mermaid, enemy) .
+canBe(siren, enemy) .
+canBe(giant, enemy) .
+
+% --- ordered scales (value partitions) ---
+livesLongerThan(eternal, long) .
+livesLongerThan(long, average) .
+livesLongerThan(average, short) .
+fasterThan(superFast, fast) .
+fasterThan(fast, medium) .
+fasterThan(medium, slow) .
+
+% --- test characters ---
+character(elara) .
+hasRace(elara, drow) .
+hasClass(elara, wizard) .
+wields(elara, staff) .
+character(thorin) .
+hasRace(thorin, dwarf) .
+hasClass(thorin, fighter) .
+wields(thorin, axe) .
+character(malrik) .
+hasRace(malrik, drow) .
+hasClass(malrik, wizard) .
+wields(malrik, sword) .
+
+% ===== RULES =====
+
+% Step 1: a character inherits the abilities of its race (OWL: hasRace o hasAbility)
+hasInnateAbility(?C, ?A) :- hasRace(?C, ?R), hasAbility(?R, ?A) .
+
+% habitat inherited from race
+livesIn(?C, ?A) :- hasRace(?C, ?R), naturalHabitat(?R, ?A) .
+
+% damage a character can inflict: via weapon OR via magic source (two rules = OR)
+canInflict(?C, ?D) :- wields(?C, ?W), deals(?W, ?T), applies(?T, ?D) .
+canInflict(?C, ?D) :- hasClass(?C, ?K), drawsPowerFrom(?K, ?S), channels(?S, ?D) .
+
+% damage a class can deal
+classCanDeal(?K, ?D) :- canWield(?K, ?W), deals(?W, ?T), applies(?T, ?D) .
+classCanDeal(?K, ?D) :- drawsPowerFrom(?K, ?S), channels(?S, ?D) .
+
+
+% the magic attack type
+magicAttack(magic) .
+
+% precise version: weapons only give their non-magic damage,
+% elemental damage comes only from the class's own magic source
+classCanDealPrecise(?K, ?D) :- canWield(?K, ?W), deals(?W, ?T), applies(?T, ?D), ~magicAttack(?T) .
+classCanDealPrecise(?K, ?D) :- drawsPowerFrom(?K, ?S), channels(?S, ?D) .
+
+% race-level classifications
+heroCapableRace(?R) :- canBe(?R, hero) .
+nightVisionRace(?R) :- hasAbility(?R, nightVision) .
+caveDwellingRace(?R) :- naturalHabitat(?R, cave) .
+flyingHeroRace(?R) :- heroCapableRace(?R), hasAbility(?R, flying) .
+
+% NEGATION (RQ2): no closure axioms needed, a missing fact counts as false
+enemyOnlyRace(?R) :- race(?R), ~heroCapableRace(?R) .
+
+% class-level classifications
+magicClass(?K) :- drawsPowerFrom(?K, ?S) .
+physicalDamageClass(?K) :- classCanDealPrecise(?K, physical) .
+elementalDamageClass(?K) :- classCanDealPrecise(?K, ?D), damageType(?D), ~isPhysical(?D) .
+isPhysical(physical) .
+hybridClass(?K) :- physicalDamageClass(?K), elementalDamageClass(?K) .
+
+
+% transitive order (value partition)
+longerLived(?X, ?Y) :- livesLongerThan(?X, ?Y) .
+longerLived(?X, ?Z) :- longerLived(?X, ?Y), livesLongerThan(?Y, ?Z) .
+faster(?X, ?Y) :- fasterThan(?X, ?Y) .
+faster(?X, ?Z) :- faster(?X, ?Y), fasterThan(?Y, ?Z) .
+
+% character classifications
+magicUser(?C) :- hasClass(?C, ?K), magicClass(?K) .
+nightCreature(?C) :- hasInnateAbility(?C, nightVision) .
+invalidCharacter(?C) :- hasClass(?C, ?K), wields(?C, ?W), ~canWield(?K, ?W) .
+
+% CQ queries
+cq20(?R) :- heroCapableRace(?R), caveDwellingRace(?R) .
+cq23(?R) :- livesFor(?R, ?L), longerLived(?L, long), moves(?R, ?S), faster(?S, slow) .
+cq26(?K) :- characterClass(?K), ~elementalDamageClass(?K) .
