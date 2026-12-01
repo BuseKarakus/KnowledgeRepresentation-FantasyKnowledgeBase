@@ -419,6 +419,25 @@
                               ] .
 
 
+###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#LongLivedRace
+:LongLivedRace rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Race
+                                                          [ rdf:type owl:Class ;
+                                                            owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :livesFor ;
+                                                                            owl:hasValue :Eternal
+                                                                          ]
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :livesFor ;
+                                                                            owl:hasValue :Long
+                                                                          ]
+                                                                        )
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
 ###  http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#MagicClass
 :MagicClass rdf:type owl:Class ;
             owl:equivalentClass [ owl:intersectionOf ( :CharacterClass
