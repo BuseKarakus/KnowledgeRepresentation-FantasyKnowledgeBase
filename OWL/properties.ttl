@@ -1,0 +1,69 @@
+@prefix : <http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.semanticweb.org/b/ontologies/2026/11/knowledge-representation-properties> a owl:Ontology .
+
+:drawsPowerFrom a owl:ObjectProperty ;
+    rdfs:domain :CharacterClass ;
+    rdfs:range :MagicSource .
+
+:deals a owl:ObjectProperty ;
+    rdfs:domain :WeaponType ;
+    rdfs:range :AttackType .
+
+:applies a owl:ObjectProperty ;
+    rdfs:domain :AttackType ;
+    rdfs:range :DamageType .
+
+:channels a owl:ObjectProperty ;
+    rdfs:domain :MagicSource ;
+    rdfs:range :DamageType .
+
+:naturalHabitat a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :Area .
+
+:hasAbility a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :SpecialAbility .
+
+:livesFor a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :Lifespan .
+
+:moves a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :Speed .
+
+:canBe a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :EntityType .
+
+:typicalAlignment a owl:ObjectProperty ;
+    rdfs:domain :Race ;
+    rdfs:range :MoralAlignment .
+
+:hasRace a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :Race .
+
+:hasClass a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :CharacterClass .
+
+:wields a owl:ObjectProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :WeaponType .
+
+:hasRank a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :SkillRank .
+
+:hasOccupation a owl:ObjectProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :Occupation .
+
+:hasAlignment a owl:ObjectProperty ;
+    rdfs:domain :Character ;
+    rdfs:range :MoralAlignment .

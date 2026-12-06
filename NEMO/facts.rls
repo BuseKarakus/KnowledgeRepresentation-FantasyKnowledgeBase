@@ -88,11 +88,6 @@ specialAbility(underwaterBreathing) .
 specialAbility(superStrength) .
 specialAbility(superHearing) .
 
-% --- Leadership ---
-leadership(monarchy) .
-leadership(oligarchy) .
-leadership(democracy) .
-leadership(theocracy) .
 
 % --- EntityType ---
 entityType(hero) .
@@ -549,61 +544,3 @@ character(malrik) .
 hasRace(malrik, drow) .
 hasClass(malrik, wizard) .
 wields(malrik, sword) .
-
-% ===== RULES =====
-
-% Step 1: a character inherits the abilities of its race (OWL: hasRace o hasAbility)
-hasInnateAbility(?C, ?A) :- hasRace(?C, ?R), hasAbility(?R, ?A) .
-
-% habitat inherited from race
-livesIn(?C, ?A) :- hasRace(?C, ?R), naturalHabitat(?R, ?A) .
-
-% damage a character can inflict: via weapon OR via magic source (two rules = OR)
-canInflict(?C, ?D) :- wields(?C, ?W), deals(?W, ?T), applies(?T, ?D) .
-canInflict(?C, ?D) :- hasClass(?C, ?K), drawsPowerFrom(?K, ?S), channels(?S, ?D) .
-
-% damage a class can deal
-classCanDeal(?K, ?D) :- canWield(?K, ?W), deals(?W, ?T), applies(?T, ?D) .
-classCanDeal(?K, ?D) :- drawsPowerFrom(?K, ?S), channels(?S, ?D) .
-
-
-% the magic attack type
-magicAttack(magic) .
-
-% precise version: weapons only give their non-magic damage,
-% elemental damage comes only from the class's own magic source
-classCanDealPrecise(?K, ?D) :- canWield(?K, ?W), deals(?W, ?T), applies(?T, ?D), ~magicAttack(?T) .
-classCanDealPrecise(?K, ?D) :- drawsPowerFrom(?K, ?S), channels(?S, ?D) .
-
-% race-level classifications
-heroCapableRace(?R) :- canBe(?R, hero) .
-nightVisionRace(?R) :- hasAbility(?R, nightVision) .
-caveDwellingRace(?R) :- naturalHabitat(?R, cave) .
-flyingHeroRace(?R) :- heroCapableRace(?R), hasAbility(?R, flying) .
-
-% NEGATION (RQ2): no closure axioms needed, a missing fact counts as false
-enemyOnlyRace(?R) :- race(?R), ~heroCapableRace(?R) .
-
-% class-level classifications
-magicClass(?K) :- drawsPowerFrom(?K, ?S) .
-physicalDamageClass(?K) :- classCanDealPrecise(?K, physical) .
-elementalDamageClass(?K) :- classCanDealPrecise(?K, ?D), damageType(?D), ~isPhysical(?D) .
-isPhysical(physical) .
-hybridClass(?K) :- physicalDamageClass(?K), elementalDamageClass(?K) .
-
-
-% transitive order (value partition)
-longerLived(?X, ?Y) :- livesLongerThan(?X, ?Y) .
-longerLived(?X, ?Z) :- longerLived(?X, ?Y), livesLongerThan(?Y, ?Z) .
-faster(?X, ?Y) :- fasterThan(?X, ?Y) .
-faster(?X, ?Z) :- faster(?X, ?Y), fasterThan(?Y, ?Z) .
-
-% character classifications
-magicUser(?C) :- hasClass(?C, ?K), magicClass(?K) .
-nightCreature(?C) :- hasInnateAbility(?C, nightVision) .
-invalidCharacter(?C) :- hasClass(?C, ?K), wields(?C, ?W), ~canWield(?K, ?W) .
-
-% CQ queries
-cq20(?R) :- heroCapableRace(?R), caveDwellingRace(?R) .
-cq23(?R) :- livesFor(?R, ?L), longerLived(?L, long), moves(?R, ?S), faster(?S, slow) .
-cq26(?K) :- characterClass(?K), ~elementalDamageClass(?K) .
